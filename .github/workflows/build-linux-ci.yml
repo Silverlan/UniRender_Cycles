@@ -68,6 +68,17 @@ jobs:
           method: 'network'
           sub-packages: '["nvcc"]'
 
+      - name: Checkout OptiX headers
+        uses: actions/checkout@v4
+        with:
+          repository: NVIDIA/optix-dev
+          ref: v8.0.0
+          path: optix-dev
+
+      - name: Set OPTIX_ROOT_DIR
+        shell: bash
+        run: echo "OPTIX_ROOT_DIR=$GITHUB_WORKSPACE/optix-dev" >> "$GITHUB_ENV"
+
       - name: Add pr_unirender module to build
         shell: bash
         run: |
