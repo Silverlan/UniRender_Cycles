@@ -9,7 +9,7 @@ on:
       pr_cycles_branch:
         description: 'Branch for the pr_cycles module'
         required: false
-        default: 'master'
+        default: 'main'
         type: string
   repository_dispatch:
     types: [trigger-build]
@@ -77,7 +77,7 @@ jobs:
               name = "pr_unirender",
               repositoryUrl = "https://github.com/Silverlan/pr_cycles.git",
               commitSha = None,
-              branch = "${{ inputs.pr_cycles_branch || 'master' }}"
+              branch = "${{ inputs.pr_cycles_branch || 'main' }}"
           )
           EOF
 
